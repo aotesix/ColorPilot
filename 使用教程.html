@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>色匠 ColorPilot v1.0.5 · 安装教程与使用说明</title>
+<style>
+:root { --ink:#1f2430; --muted:#687386; --line:#e5e8ef; --accent:#e58f2e; --accent-soft:#fff4e4; --paper:#ffffff; --bg:#eef1f6; --blue:#2d66c3; --code:#f2f4f8; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; line-height:1.78; font-size:15px; }
+.hero { background:linear-gradient(135deg,#181c24 0%,#232b3a 70%,#40311f 100%); color:#fff; padding:34px 24px 30px; border-bottom:3px solid var(--accent); }
+.hero-inner { max-width:1020px; margin:0 auto; }
+.hero .badge { display:inline-block; padding:3px 11px; border-radius:999px; background:rgba(255,180,92,.18); color:#ffcb8f; border:1px solid rgba(255,180,92,.45); font-size:13px; font-weight:700; letter-spacing:.4px; }
+.hero h1 { margin:12px 0 8px; font-size:27px; letter-spacing:.5px; font-weight:700; }
+.hero .sub { color:#c6cedb; font-size:13px; margin:3px 0; }
+.hero .author { color:#ffcf99; font-weight:700; }
+.layout { max-width:1020px; margin:22px auto 48px; padding:0 16px; display:flex; gap:20px; align-items:flex-start; }
+nav.toc { position:sticky; top:16px; width:258px; flex:0 0 258px; max-height:calc(100vh - 32px); overflow:auto; background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:14px 12px; font-size:13px; line-height:1.65; box-shadow:0 4px 16px rgba(28,38,56,.05); }
+nav.toc .toctitle { font-weight:700; font-size:14px; margin:0 0 6px 6px; color:#a15b10; }
+nav.toc ul { list-style:none; margin:0; padding-left:12px; }
+nav.toc > ul { padding-left:0; }
+nav.toc li { margin:2px 0; }
+nav.toc a { color:#435066; text-decoration:none; display:block; padding:2px 6px; border-radius:5px; }
+nav.toc a:hover { background:var(--accent-soft); color:#9b5d19; }
+main.doc { flex:1 1 auto; min-width:0; background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:30px 38px 44px; box-shadow:0 4px 16px rgba(28,38,56,.05); }
+main.doc h1 { display:none; } /* hero already shows the main title */
+main.doc h2 { margin:34px 0 14px; padding:8px 0 9px 13px; border-left:5px solid var(--accent); border-bottom:1px solid var(--line); font-size:21px; color:#202a3b; line-height:1.4; scroll-margin-top:16px; }
+main.doc h2:first-of-type { margin-top:8px; }
+main.doc h3 { margin:24px 0 9px; font-size:17px; color:#263249; }
+main.doc h4 { margin:18px 0 8px; font-size:15.5px; color:#9a5d17; }
+main.doc p { margin:8px 0 12px; }
+main.doc a { color:var(--blue); }
+main.doc blockquote { margin:14px 0; padding:12px 16px; background:#f7f9fc; border-left:4px solid #8ca3c5; border-radius:0 8px 8px 0; color:#445067; }
+main.doc blockquote p { margin:4px 0; }
+main.doc strong { color:#20242d; }
+main.doc ul, main.doc ol { padding-left:24px; margin:6px 0 12px; }
+main.doc li { margin:4px 0; }
+main.doc code { background:var(--code); padding:1px 5px; border-radius:4px; font-family:Consolas,"SFMono-Regular",monospace; font-size:13px; color:#b84a1d; word-break:break-word; }
+main.doc pre { background:#181c24; color:#e7ebf3; padding:14px 16px; border-radius:8px; overflow:auto; }
+main.doc pre code { background:transparent; color:inherit; padding:0; }
+main.doc table { width:100%; border-collapse:collapse; margin:12px 0 16px; font-size:13.5px; line-height:1.65; }
+main.doc th { background:#f3f6fb; color:#27354d; text-align:left; font-weight:700; }
+main.doc th, main.doc td { border:1px solid #dfe5ee; padding:8px 10px; vertical-align:top; }
+main.doc tr:nth-child(even) td { background:#fafbfd; }
+main.doc hr { border:none; border-top:1px solid var(--line); margin:28px 0; }
+main.doc .footnote { color:var(--muted); font-size:12px; }
+footer.page-foot { max-width:1020px; margin:-26px auto 36px; padding:0 16px; color:#738095; font-size:12px; text-align:center; }
+@media (max-width:860px) { .layout { flex-direction:column; } nav.toc { position:static; width:100%; flex:none; max-height:none; } main.doc { padding:22px 18px 32px; width:100%; } .hero h1 { font-size:22px; } }
+@media print { body { background:#fff; } .hero { background:#fff; color:#111; border-bottom:2px solid #111; } .hero .sub { color:#333; } .hero .author { color:#333; } nav.toc, footer.page-foot { display:none; } .layout { display:block; margin:0; padding:0; } main.doc { border:none; box-shadow:none; padding:0; } main.doc h2 { break-after:avoid; } table { break-inside:auto; } tr { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<header class="hero"><div class="hero-inner">
+<span class="badge">Windows x64 · Photoshop 2025+ · v1.0.5</span>
+<h1>色匠 ColorPilot · 安装教程与使用说明</h1>
+<p class="sub"><span class="author">作者：@奥特老六</span>　·　Bug 反馈 QQ：2326862489　·　本机离线调色插件</p>
+<p class="sub">安装步骤 / 三个调色模式 / 人物与背景蒙版追色 / 常用收藏 / 自定义上传 .cube 预设 / 常见问题</p>
+</div></header>
+<div class="layout">
+<nav class="toc"><div class="toctitle">目录</div><ul><li><a href="#sec-1">一、先看这里：这个插件能做什么</a></li><li><a href="#sec-2">二、安装前确认</a></li><li><a href="#sec-3">三、安装教程</a><ul><li><a href="#sec-4">1. 解压安装包</a></li></ul><ul><li><a href="#sec-5">2. 运行安装</a></li></ul><ul><li><a href="#sec-6">3. 启动 Photoshop 并打开面板</a></li></ul><ul><li><a href="#sec-7">4. 首次连接本地引擎</a></li></ul></li><li><a href="#sec-8">四、界面快速认识</a><ul><li><a href="#sec-9">每次应用会发生什么？</a></li></ul></li><li><a href="#sec-10">五、AI 校色</a></li><li><a href="#sec-11">六、参考追色（人物 / 背景蒙版只在这里）</a><ul><li><a href="#sec-12">1. 上传参考图</a></li></ul><ul><li><a href="#sec-13">2. 三种追色方式</a></li></ul><ul><li><a href="#sec-14">3. 人物 / 背景蒙版（AI 识别）</a></li></ul><ul><li><a href="#sec-15">4. 应用参考追色</a></li></ul></li><li><a href="#sec-16">七、自动调色（胶片色彩模拟 + 常用收藏）</a><ul><li><a href="#sec-17">1. 滤镜列表</a></li></ul><ul><li><a href="#sec-18">2. ★ 常用收藏（小星）</a></li></ul></li><li><a href="#sec-19">八、自定义上传 .cube 照片预设</a></li><li><a href="#sec-20">九、作者、Bug 反馈与赞赏</a></li><li><a href="#sec-21">十、常见问题（FAQ）</a></li><li><a href="#sec-22">十一、资源占用、隐私与兼容性</a></li><li><a href="#sec-23">十二、版本信息</a></li></ul></nav>
+<main class="doc"><h1 id="colorpilot-v105">色匠 ColorPilot v1.0.5 · 安装教程与使用说明</h1>
+<blockquote>
+<p>作者：<strong>@奥特老六</strong>　·　Bug 反馈 QQ：<strong>2326862489</strong><br />
+适用平台：Windows 10 / 11 x64 · Adobe Photoshop 2025 及以上（在 Photoshop 2025 26.10 实测）<br />
+当前版本：<strong>v1.0.5</strong>（面板标题旁常驻显示版本号）</p>
+</blockquote>
+<hr />
+<blockquote><p><strong>如果觉得好用的话，可以联系管理员购入后续完整版。</strong></p></blockquote>
+<h2 id="sec-1">一、先看这里：这个插件能做什么</h2>
+<p>色匠 ColorPilot 是一个<strong>本机离线</strong>的 Photoshop 调色插件，所有计算都在你的 CPU 上完成，不使用显卡，不上传照片，也不需要登录 Adobe 账号。</p>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>适合做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AI 校色</strong></td>
+<td>专治 Nano Banana、ChatGPT 等 AI 生成图的偏色：偏黄、偏绿、偏洋红、局部串色、过饱和或发灰；曝光只会轻微收放，尽量保留原光影氛围。整张画面校色，不使用蒙版。</td>
+</tr>
+<tr>
+<td><strong>参考追色</strong></td>
+<td>上传一张参考图，把参考图的色彩迁移到当前照片。支持三种方式：<strong>背景→背景</strong>（默认，只追环境色）、<strong>人物→人物</strong>（只匹配人物）、<strong>全局追色</strong>（整张参考图匹配整张画面）。<strong>人物蒙版 / 背景蒙版只在这个模式里提供。</strong></td>
+</tr>
+<tr>
+<td><strong>自动调色</strong></td>
+<td>内置 8 种胶片色彩模拟（富士 Classic Chrome、Classic Neg、Provia、Velvia、Astia；理光 GR 正片、负片；柯达 Portra 400）+ AI 推荐。顶部带 <strong>★ 常用收藏</strong>，每个滤镜旁有小星。整张画面调色，不使用蒙版。</td>
+</tr>
+<tr>
+<td><strong>自定义上传 .cube 预设</strong></td>
+<td>在「自动调色」里上传普通照片用的 sRGB / Rec.709 <code>.cube</code> 预设；上传后显示你的预设名称并自动启用，加入「自定义上传」列表，下次直接点用、可加星收藏。</td>
+</tr>
+<tr>
+<td><strong>作者与赞赏</strong></td>
+<td>在线面板底部、离线页面均显示作者与 Bug 反馈 QQ，并可用「打赏作者 / 赞赏作者」查看支付宝、微信收款码。</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>三个主模式页签：<strong>AI 校色 / 参考追色 / 自动调色</strong>。自定义上传入口在「自动调色」内部，没有单独的标签页或独立窗口。</p>
+</blockquote>
+<hr />
+<h2 id="sec-2">二、安装前确认</h2>
+<ol>
+<li>系统为 Windows x64；电脑已安装 <strong>Adobe Photoshop 2025（26.0 或更高）</strong>。本版在 Photoshop 2025 26.10 上实测；更高版本使用同一套面板接口，但未在本机逐一验证。</li>
+<li>准备要调色的照片为 <strong>8 位 RGB</strong> 文档。若原片为 16 位或 CMYK，请先在 Photoshop 里执行：<code>图像 → 模式 → RGB 颜色</code>，再执行 <code>图像 → 模式 → 8 位/通道</code>。</li>
+<li>安装前建议关闭 Photoshop，避免插件登记文件或面板文件被占用。</li>
+<li>安装包约 94 MB，安装后占用磁盘约 300 MB 左右；不需要独立显卡。</li>
+</ol>
+<hr />
+<h2 id="sec-3">三、安装教程</h2>
+<h3 id="sec-4">1. 解压安装包</h3>
+<p>把 <code>ColorPilot-Photoshop-1.0.5-Windows-x64.zip</code> <strong>完整解压到一个普通文件夹</strong>（不要直接在压缩包预览窗口里运行）。解压后应能看到：</p>
+<ul>
+<li><code>安装 ColorPilot.cmd</code> — 安装入口</li>
+<li><code>卸载 ColorPilot.cmd</code> — 卸载入口</li>
+<li><code>README_使用说明.md</code> — 本说明</li>
+<li><code>安装教程与使用说明.html</code> — 可用浏览器直接打开阅读的同内容图文版</li>
+<li><code>install\</code> — 安装脚本与程序文件，请保持目录结构，不要单独移动</li>
+</ul>
+<h3 id="sec-5">2. 运行安装</h3>
+<ol>
+<li>关闭 Photoshop。</li>
+<li>双击 <strong><code>安装 ColorPilot.cmd</code></strong>；若提示需要管理员权限，点击“是”（安装程序会把面板写入 Photoshop 的公共插件目录，并登记插件信息）。</li>
+<li>等待窗口显示安装完成。安装程序只写入下面这些属于本插件的位置，<strong>不会修改 Photoshop 程序本体、系统字库、驱动或开机启动项</strong>：</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>C:\Program Files\Common Files\Adobe\UXP\Plugins\External\com.colorpilot.panel\</code></td>
+<td>色匠 UXP 面板</td>
+</tr>
+<tr>
+<td><code>C:\Program Files\Common Files\Adobe\UXP\PluginsInfo\v1\PS.json</code></td>
+<td>追加本插件登记；安装前自动备份为 <code>PS.json.colorpilot-backup</code>，其他插件保留</td>
+</tr>
+<tr>
+<td><code>%LOCALAPPDATA%\Programs\ColorPilot\ColorPilotEngine\</code></td>
+<td>本机离线调色引擎</td>
+</tr>
+<tr>
+<td><code>%LOCALAPPDATA%\ColorPilot\config.json</code></td>
+<td>本机通信配置与随机令牌</td>
+</tr>
+<tr>
+<td><code>%LOCALAPPDATA%\ColorPilot\lut_library\</code></td>
+<td>你上传过的照片预设列表（首次上传后才出现）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sec-6">3. 启动 Photoshop 并打开面板</h3>
+<ol>
+<li>打开 Photoshop 2025 或更高版本。面板会<strong>自动出现在 Photoshop 右侧</strong>。</li>
+<li>如果没有自动出现：点击顶部菜单 <strong>增效工具 → 色匠 ColorPilot</strong>。</li>
+<li>首次加载 UXP 面板时如询问插件权限，请选择允许。</li>
+</ol>
+<h3 id="sec-7">4. 首次连接本地引擎</h3>
+<ul>
+<li>面板顶部连接状态应显示 <strong>「离线引擎 · 已连接」</strong>。</li>
+<li>如果显示 <strong>「离线引擎 · 未连接」</strong>：点击页面上的 <strong>「启动本地引擎」</strong>。首次启动时 Windows 可能询问是否允许打开 <code>ColorPilotEngine.exe</code>，勾选“记住我的选择”并允许即可。</li>
+<li>引擎连续 10 分钟没有实际任务会<strong>自动休眠并退出</strong>以释放内存，这是正常设计；下次点启动或使用时会重新连接。面板底部仍会显示作者、Bug 反馈 QQ 与赞赏入口。</li>
+</ul>
+<p>安装完成后，可以先打开一张照片，进入「自动调色」看见 <code>★ 常用收藏</code> 和滤镜小星，同时面板标题旁显示 <code>v1.0.5</code>，就表示最新版本已正确加载。</p>
+<hr />
+<h2 id="sec-8">四、界面快速认识</h2>
+<ul>
+<li><strong>顶部标题栏</strong>：<code>色匠 ColorPilot</code> + 版本徽标 <code>v1.0.5</code>，右侧是引擎连接状态。</li>
+<li><strong>当前文档卡片</strong>：显示当前打开的文件名、尺寸、RGB 模式、位深与图层数；切换文档后点击「刷新」可立即更新。</li>
+<li><strong>拖动滚动</strong>：内容较长时，鼠标放在内容区上用滚轮 / 触控板上下滚动。右侧是<strong>隐藏式细悬浮条</strong>：只在滚动或拖动时短暂出现（约 0.8 秒后自动淡出），平时完全看不见；出现时可按住拖动定位。</li>
+<li><strong>三个模式页签</strong>：<code>AI 校色</code>、<code>参考追色</code>、<code>自动调色</code>。不同模式的设置区域会自动切换。</li>
+<li><strong>整体强度</strong>：所有模式默认 <strong>40%</strong>；可直接拖滑块，或<strong>双击百分比数字</strong>进入输入状态，输入 0–100 后按回车确认（<code>Esc</code> 取消，点别处也会确认）。切换到其他模式或内置胶片色彩时，强度回到该模式的默认值（40%）。</li>
+<li><strong>应用按钮</strong>：按钮文字随当前模式变化（<code>应用 AI 校色</code> / <code>应用参考追色</code> / <code>应用自动调色</code>）。</li>
+<li><strong>状态栏与调色预览</strong>：应用后显示新图层名称、效果缩略图与说明；底部显示作者 <code>@奥特老六 · Bug 反馈 QQ：2326862489 · 打赏作者 ♥</code>。</li>
+</ul>
+<h3 id="sec-9">每次应用会发生什么？</h3>
+<ul>
+<li>每次应用都会在当前文档最上方<strong>新建一个调色图层</strong>，原图的「背景」层不会被改写，原始照片文件也不会被自动保存覆盖。</li>
+<li>新图层会命名，例如 <code>ColorPilot · AI 校色</code>、<code>ColorPilot · 追色 · 背景</code>、<code>ColorPilot · 富士 Classic Chrome</code>、<code>ColorPilot · 自定义上传 · 你的预设名</code>。</li>
+<li><strong>不会把上次的效果叠加进下一次调色</strong>：每次应用都会临时跳过旧的 <code>ColorPilot …</code> 效果层，只读取底层原图（以及你在底图上做的编辑）来计算；写入新效果层后，旧的 ColorPilot 效果层会自动隐藏。点亮某一旧效果层的“眼睛”即可对比；按 <code>Ctrl+Z</code> 可撤销。</li>
+<li>首次应用后如果看起来原图变了色，是因为新的效果层盖在背景层上方：关掉该效果层的小眼睛，就能看到未调色的原图。</li>
+</ul>
+<hr />
+<h2 id="sec-10">五、AI 校色</h2>
+<p>适合 AI 生成图常见的偏色问题。</p>
+<ol>
+<li>在 Photoshop 中打开一张 8 位 RGB 照片。</li>
+<li>在面板点 <strong><code>AI 校色</code></strong>。</li>
+<li>看提示确认适用场景：它主要校正白平衡、不同明暗区域的残余串色、过饱和或发灰，并附带温和曝光调整。</li>
+<li>调整「整体强度」（默认 40%）。</li>
+<li>点 <strong><code>应用 AI 校色</code></strong>。</li>
+</ol>
+<p>生成图层名为 <code>ColorPilot · AI 校色</code>，可随时关掉该层眼睛对比，或降低不透明度 / 再以更低强度重新应用。</p>
+<blockquote>
+<p>AI 校色只负责校色与轻微曝光收敛，不是普通相机照片的“修曝光”工具；它不是蒙版功能，始终处理整张画面。</p>
+</blockquote>
+<hr />
+<h2 id="sec-11">六、参考追色（人物 / 背景蒙版只在这里）</h2>
+<p>参考追色用来把一张参考图的光色“追”到当前照片上。<strong>参考图决定目标颜色，当前文档是被调色的照片。</strong></p>
+<h3 id="sec-12">1. 上传参考图</h3>
+<ol>
+<li>点 <strong><code>参考追色</code></strong>。</li>
+<li>点 <strong><code>选择图片</code></strong>，选择一张参考图上传。</li>
+<li>上传成功后，卡片会显示缩略图、参考图分析摘要（例如“环境色 · 曝光较均衡 · 整体偏冷 · 高调明亮”或“人物 · 高光偏亮…”）与主色卡；不同追色方式会显示不同的摘要和色卡。</li>
+</ol>
+<p><strong>参考图支持格式：</strong> JPG / JPEG / JFIF、PNG、WebP、AVIF、HEIC / HEIF、GIF、BMP、TIFF、JPEG 2000（JP2 / J2K）。<br />
+<strong>不支持：</strong> 各家相机 RAW（DNG / CR2 / CR3 / NEF / ARW / RAF 等）、Photoshop PSD、PDF。文件选择框的格式下拉列表里可以切换具体格式。</p>
+<h3 id="sec-13">2. 三种追色方式</h3>
+<table>
+<thead>
+<tr>
+<th>追色方式</th>
+<th>参考图取哪些区域</th>
+<th>当前照片作用于哪些区域</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>背景→背景</strong>（默认）</td>
+<td>参考图只分析外圈背景带，得到“大概环境色”；面板显示冷灰 / 蓝等环境色卡</td>
+<td><strong>只调当前照片的背景 / 环境</strong>，人物和服装不变</td>
+<td>想让当前照片的环境光色像参考图一样，同时保住人物与服装原色</td>
+</tr>
+<tr>
+<td><strong>人物→人物</strong></td>
+<td>参考图只取 AI 人物蒙版内的颜色（包含人物肤色、头发、服装颜色）</td>
+<td><strong>只调当前照片的人物区域</strong>，背景保持原样</td>
+<td>想把参考图人物的色彩 / 服装色调迁移到当前人物</td>
+</tr>
+<tr>
+<td><strong>全局追色</strong></td>
+<td>整张参考图的所有颜色与明暗一起统计</td>
+<td>整张当前照片</td>
+<td>想要参考图的整体氛围、统一下整张画面的色彩倾向</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>参考图色卡会随所选方式切换：<code>背景→背景</code> 显示环境色，<code>人物→人物</code> 显示人物 / 服装色，<code>全局追色</code> 显示整图混合色。</li>
+<li><strong>点「人物→人物」时如果还没上传参考图，或当前参考图没识别到人物</strong>：面板会<strong>直接打开图片选择框</strong>请选择/更换参考图。上传成功后：</li>
+<li>检测到足够人物区域 → 自动选中 <code>人物→人物</code>，色卡切为人物色，状态栏提示已自动选用；</li>
+<li>仍未检测到人物 → 自动回退到 <code>背景→背景</code> 并提示换一张能看清人物的参考图，不会卡死。</li>
+<li>点 <code>背景→背景</code> / <code>全局追色</code> 可随时切换；切换时无需重新上传参考图。</li>
+</ul>
+<h3 id="sec-14">3. 人物 / 背景蒙版（AI 识别）</h3>
+<p><code>人物 / 背景蒙版</code> 区域就在「参考追色」内部，<strong>只在参考追色里显示和使用</strong>。AI 校色、自动调色、自定义上传预设都没有蒙版开关，始终整张画面处理。</p>
+<ol>
+<li>上传参考图后，在蒙版区点 <strong><code>人物蒙版</code></strong> 或 <strong><code>背景蒙版</code></strong>：
+   - 首次点会读取当前照片底层并生成 AI 蒙版（约 0.5 秒到几秒，视图片大小而定）；完成后会显示两张预览缩略图：<code>人物蒙版</code>（黑底白色人形）与 <code>背景蒙版</code>（白底黑色人形）。
+   - 同时会把追色方式设为对应项并高亮：选 <code>人物蒙版</code> → <code>人物→人物</code>；选 <code>背景蒙版</code> → <code>背景→背景</code>。上方「追色方式」按钮与下方蒙版卡的选中状态始终同步。</li>
+<li><strong>如果还没上传参考图就点任一蒙版缩略图</strong>：面板会先打开图片选择框。上传成功后：
+   - 点的是 <code>人物蒙版</code> 且参考图检测到人物 → 自动进入并高亮 <code>人物→人物</code> 与 <code>人物蒙版</code>；
+   - 参考图没有人物 → 自动回退背景并提示换图，不会出现“文字说人物、界面却高亮背景”的错位。</li>
+<li>生成蒙版后，点另一张蒙版缩略图即可在人物 / 背景之间切换；选中项会有琥珀色边框和高亮。</li>
+<li>蒙版与当前 Photoshop 文档绑定：同一文档换方案不会重复生成，尺寸不变仍保留；切换文档或画布尺寸会失效并要求重新识别。点蒙版区右上角 <strong><code>重新识别</code></strong> 可按当前画面重新计算。</li>
+<li>蒙版区只给 <code>人物→人物</code>、<code>背景→背景</code> 分区用；选择 <code>全局追色</code> 时两张蒙版都不高亮，整张画面参与匹配。</li>
+</ol>
+<blockquote>
+<p>蒙版使用随插件内置的 4.6 MB 轻量 U2NetP 模型，按需在 CPU 上运行，不占显卡；不使用大模型、不联网。它是轻量人像 / 显著主体蒙版：复杂背景、极贴近背景颜色的服装边缘、背景里的小道具可能不完美；参考图人物很小或背影时可能识别不到，换一张人物清晰的图即可。</p>
+</blockquote>
+<h3 id="sec-15">4. 应用参考追色</h3>
+<ul>
+<li>调好追色方式与整体强度后，点 <strong><code>应用参考追色</code></strong>。</li>
+<li>新图层名称：<code>ColorPilot · 追色 · 背景</code>、<code>ColorPilot · 追色 · 人物</code> 或 <code>ColorPilot · 追色 · 全局</code>。</li>
+<li>分区追色会优先使用你已在面板里生成的当前照片蒙版；若还没生成，引擎会在应用时自动为当前照片识别分区（第一次可能要等几秒）。</li>
+<li>只改变目标区域的颜色，不改变构图和内容；如果当前照片没有生成蒙版而直接应用，仍会按参考图对应区域自动分区。</li>
+<li>觉得太强：双击整体强度输入更低百分比（如 25%），或用图层面板降低不透明度 / 关闭小眼睛对比；想重新开始：按 <code>Ctrl+Z</code> 撤销新图层。</li>
+</ul>
+<hr />
+<h2 id="sec-16">七、自动调色（胶片色彩模拟 + 常用收藏）</h2>
+<h3 id="sec-17">1. 滤镜列表</h3>
+<p>点 <strong><code>自动调色</code></strong>，面板顶部是 <code>★ 常用收藏</code>，下方是「胶片色彩模拟」：</p>
+<table>
+<thead>
+<tr>
+<th>方案</th>
+<th>色彩倾向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AI 推荐</strong></td>
+<td>根据当前照片的明暗、反差、肤色与色彩分布，自动从内置胶片色彩中选一个更合适的</td>
+</tr>
+<tr>
+<td><strong>富士 Classic Chrome</strong></td>
+<td>低饱和、克制、青蓝阴影、暖调高光，纪实耐看</td>
+</tr>
+<tr>
+<td><strong>富士 Classic Neg</strong></td>
+<td>高反差、橙红高光、深青蓝阴影，复古负片的怀旧色感</td>
+</tr>
+<tr>
+<td><strong>理光 GR 正片</strong></td>
+<td>高饱和、高反差，红蓝浓郁、黑位扎实，街拍冲击力强</td>
+</tr>
+<tr>
+<td><strong>理光 GR 负片</strong></td>
+<td>比正片柔和，橙红偏暖、绿色偏青蓝更沉稳，淡雅怀旧</td>
+</tr>
+<tr>
+<td><strong>富士 Provia</strong></td>
+<td>自然鲜明、均衡干净，通用标准反转</td>
+</tr>
+<tr>
+<td><strong>富士 Velvia</strong></td>
+<td>高饱和高对比，加深绿、蓝、红，适合浓郁风光</td>
+</tr>
+<tr>
+<td><strong>富士 Astia</strong></td>
+<td>柔和反差、温润肤色，适合人像</td>
+</tr>
+<tr>
+<td><strong>柯达 Portra 400</strong></td>
+<td>奶油肤色、暖金高光、柔和颗粒，经典负片人像质感</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>说明：以上为本软件使用自有调色算法制作的原创“色彩风格模拟”，不是富士、理光、柯达官方预设或胶片配置文件，与这些品牌没有关联。效果会因原片、光线与肤色不同而不同。</p>
+</blockquote>
+<p>操作：点选任一滤镜 → 调整整体强度（默认 40%）→ 点 <strong><code>应用自动调色</code></strong> → 新图层名称为 <code>ColorPilot · 胶片名</code>。</p>
+<h3 id="sec-18">2. ★ 常用收藏（小星）</h3>
+<ul>
+<li><code>自动调色</code> 最上方是 <strong><code>★ 常用收藏</code></strong> 区块，右上角数字显示收藏数量；点标题行（<code>▾ / ▸</code>）可以展开或收起。</li>
+<li>每个滤镜按钮（包括 <code>AI 推荐</code>）右侧都有一颗<strong>小星</strong>：</li>
+<li>点灰色 <code>☆</code>：只收藏该滤镜，小星变金色 <code>★</code>，<strong>不会改变当前已选滤镜</strong>；</li>
+<li>再点金色 <code>★</code>：取消收藏；</li>
+<li>点滤镜文字本体：才是选用该滤镜。</li>
+<li>收藏过的滤镜会出现在顶部 <code>★ 常用收藏</code> 区，直接点收藏区里的滤镜即可套用；点右侧小星可取消。</li>
+<li>自己上传的 <code>.cube</code> 预设也会出现在下方「自定义上传」列表并带小星；给它点星后同样会加入常用收藏（名称前带 <code>预设 ·</code>）。</li>
+<li>收藏只保存在「自动调色」里；AI 校色、参考追色不显示收藏。没有收藏时收藏区显示提示。</li>
+<li>收藏保存在发布者数据目录的 <code>favorites.json</code> 中，关闭并重启 Photoshop 后仍保留。</li>
+</ul>
+<hr />
+<h2 id="sec-19">八、自定义上传 .cube 照片预设</h2>
+<p>在「自动调色」里找到 <strong><code>自定义上传</code></strong> 卡片（带 <code>.cube · sRGB</code> 小标）：</p>
+<ol>
+<li>点 <strong><code>上传 .cube</code></strong>，选择普通照片用的 <code>.cube</code> 文件（自己命名成「富士CC」也可以）。</li>
+<li>面板会读取你上传的<strong>预设名称</strong>：优先显示文件里的 <code>TITLE</code>，没有则显示文件名；例如你上传名为“富士CC”的预设，面板就显示“富士CC”，并自动启用它。</li>
+<li>卡片标题变为 <strong>「自定义上传 · 已导入」</strong>，下方「自定义上传」列表会列出你上传过的所有预设名称（例如：<code>富士CC</code>、<code>暖色奶油</code> …），点名称或卡片右侧的 <strong><code>使用预设</code></strong> 即可直接套用，不需要重新上传。</li>
+<li>点 <strong><code>应用自动调色</code></strong> 写入新图层，图层命名为 <code>ColorPilot · 自定义上传 · 你的预设名</code>，默认强度 40%（可拖滑块或双击数字调整）。</li>
+<li>想切回内置胶片色彩：直接点任一胶片按钮或 <code>AI 推荐</code>。</li>
+<li>每个预设名称旁也有 <strong>小星</strong>：点星可收藏到顶部「常用收藏」，在收藏区直接点用。</li>
+</ol>
+<p><strong>格式与适用素材：</strong></p>
+<ul>
+<li>支持 <code>.cube</code> 的 <strong>3D / 1D</strong> 预设，支持 <code>DOMAIN_MIN / DOMAIN_MAX</code> 与输入范围设置。</li>
+<li>只适合<strong>普通照片的 sRGB / Rec.709 显示图</strong>。文件名或 <code>TITLE</code> 中带有 <code>F-Log / F-Log2 / S-Log / V-Log / N-Log / C-Log / LogC / ARRI / HLG</code> 等视频 Log 转换标识的 <code>.cube</code> 会被拒绝并提示；请不要把给 Log 视频素材用的转换文件直接套在 jpg/png 照片上，否则画面会偏灰或颜色不对。</li>
+<li><code>.cube</code> 文件损坏、行数不符或不是 3D/1D 数据会被拒绝。其他格式（如 <code>.3dl</code>、<code>.look</code>、<code>.csp</code>）不支持。</li>
+<li>富士官网等厂商提供的胶片模拟转换文件主要为 <strong>GFX ETERNA / F-Log2、F-Log2C 视频素材</strong>设计，不是给普通 sRGB 照片直接使用的，本安装包不内置或再分发这类官方文件；如需使用类似效果，请上传你有权使用的普通照片 sRGB <code>.cube</code> 预设。</li>
+</ul>
+<p><strong>保存位置与持久化：</strong></p>
+<ul>
+<li>你的预设文件与名称列表保存在本机 <code>%LOCALAPPDATA%\ColorPilot\lut_library\</code>，<strong>不联网、不上传云端</strong>，最多保留最近 24 个。</li>
+<li>重启引擎或重启 Photoshop 后会重新加载列表，名称仍显示并可一键套用。参考图分析结果不持久化，重启引擎后需要重新上传参考图。</li>
+<li>卸载 ColorPilot 会清除本机配置与已保存预设列表；如有需要，请先备份 <code>%LOCALAPPDATA%\ColorPilot\lut_library\</code> 中的 <code>.cube</code> 文件。</li>
+</ul>
+<hr />
+<h2 id="sec-20">九、作者、Bug 反馈与赞赏</h2>
+<ul>
+<li><strong>作者：@奥特老六</strong></li>
+<li><strong>Bug 反馈 QQ：2326862489</strong>（请尽量说明 Photoshop 版本、操作步骤、现象截图，方便定位）</li>
+</ul>
+<p><strong>在哪里看到：</strong></p>
+<ul>
+<li><strong>在线面板</strong>：最底部显示 <code>作者 @奥特老六 · Bug 反馈 QQ：2326862489 · 打赏作者 ♥</code>。</li>
+<li><strong>离线 / 引擎未连接页面</strong>：离线卡片下方同样显示 <code>作者 @奥特老六 · Bug 反馈 QQ：2326862489</code> 与 <strong><code>♥ 赞赏作者 · 查看收款码</code></strong> 按钮。</li>
+<li>面板标题旁始终显示当前版本号 <strong><code>v1.0.5</code></strong>。</li>
+</ul>
+<p><strong>赞赏：</strong> 点 <code>打赏作者 ♥</code> 或 <code>♥ 赞赏作者 · 查看收款码</code>，会在面板内弹出作者的支付宝 / 微信收款码图片（图片下方一行小字为「感谢支持」）。可用手机长按 / 截图扫码；如无法直接长按，请先截图再在相册里长按识别。赞赏完全自愿，不影响任何功能，也不会解锁或限制功能。</p>
+<hr />
+<h2 id="sec-21">十、常见问题（FAQ）</h2>
+<p><strong>Q1：安装后重启 Photoshop 没看到面板？</strong>
+先确认解压完整、安装窗口显示成功；在 Photoshop 顶部菜单点 <code>增效工具 → 色匠 ColorPilot</code>。若仍没有，请确认 Photoshop 版本为 2025（26.0）或更高。安装后必须重启 Photoshop 一次。</p>
+<p><strong>Q2：面板显示「离线引擎 · 未连接」？</strong>
+点「启动本地引擎」。首次可能弹出 Windows 权限确认，请允许；若引擎空闲超过 10 分钟自动休眠，再次点启动即可，照片与设置不会丢。</p>
+<p><strong>Q3：按钮点不了 / 提示需要 8 位 RGB？</strong>
+确认 Photoshop 里有打开的文档，并且是 <strong>8 位 RGB</strong>。执行 <code>图像 → 模式 → RGB 颜色</code>，再执行 <code>图像 → 模式 → 8 位/通道</code>。没有打开文档时应用按钮不可用。</p>
+<p><strong>Q4：为什么点「人物→人物」没反应 / 不能选？</strong>
+<code>人物→人物</code> 需要参考图里检测到人物。还没上传参考图时点它，会<strong>直接打开图片选择框</strong>；上传成功且识别到人物，会自动选中并高亮 <code>人物→人物</code>。若参考图太小、背影或识别不到人物，会自动回退 <code>背景→背景</code> 并提示；换一张人物清晰的参考图再点一次即可。<code>全局追色</code> 不需要人物。</p>
+<p><strong>Q5：为什么我点「人物蒙版」却还是背景？</strong>
+已修正：现在点 <code>人物蒙版</code> 或 <code>背景蒙版</code> 时，如果还没上传参考图 / 参考图没有人物，会先打开图片选择框，不会出现状态文字与高亮相矛盾；上传成功后自动按对应分区选中并同步高亮上方「追色方式」与下方蒙版卡。若之前生成过蒙版，直接点另一张蒙版缩略图即可切换。</p>
+<p><strong>Q6：参考追色效果不像 / 人物被染色了？</strong>
+先确认追色方式：想保人物原色请用 <code>背景→背景</code>（默认）；想只改人物用 <code>人物→人物</code>；想让整张画面跟参考图走用 <code>全局追色</code>。降低整体强度可让效果更克制；逐层关闭小眼睛比较。</p>
+<p><strong>Q7：蒙版对某些图片不准？</strong>
+蒙版是轻量的 CPU 人像 / 显著主体模型，复杂服装、人物贴背景、背景杂乱或小道具可能分割不完美；可在同一文档点「重新识别」重算，或换更清晰的照片 / 参考图。该功能只用于参考追色的分区，不影响 AI 校色与自动调色。</p>
+<p><strong>Q8：上传参考图失败？</strong>
+确认格式在支持列表内：JPG / JPEG / JFIF、PNG、WebP、AVIF、HEIC / HEIF、GIF、BMP、TIFF、JPEG 2000。相机 RAW、PSD、PDF 不支持。图片损坏也会导致失败；请重新导出普通图片再上传。</p>
+<p><strong>Q9：自定义上传 <code>.cube</code> 被拒绝？</strong>
+文件名或 <code>TITLE</code> 带 F-Log / S-Log / V-Log / C-Log / LogC / ARRI / HLG 等字样的会被判定为视频 Log 转换文件并拒绝，请改用普通照片 sRGB / Rec.709 的 <code>.cube</code>；同时确认文件是有效的 3D/1D <code>.cube</code>。上传后在「自定义上传」列表点名称或「使用预设」即可再次套用，无需重复上传。</p>
+<p><strong>Q10：我的收藏 / 自定义上传列表在哪？重装或卸载会保留吗？</strong>
+在 Photoshop 中正常关闭重开会保留（收藏在插件数据目录的 <code>favorites.json</code>，上传列表在 <code>%LOCALAPPDATA%\ColorPilot\lut_library\</code>）。执行卸载会清理本机配置、安装目录、预设列表与插件数据；如需保留自定义预设文件请先备份。</p>
+<p><strong>Q11：效果太强 / 原图会不会被改坏？</strong>
+不会改写原图背景层；每次应用新建图层并自动隐藏旧 ColorPilot 效果层。双击强度数字输入更低百分比、拖滑块、关效果层小眼睛对比或按 <code>Ctrl+Z</code> 撤销。每次新应用只从底层原图计算，不会叠加旧调色。</p>
+<p><strong>Q12：怎么卸载？</strong>
+先关闭 Photoshop，双击 <code>卸载 ColorPilot.cmd</code>，按提示确认。卸载程序会移除 Photoshop 面板文件、清理本插件的 <code>PS.json</code> 登记、移除本地引擎、<code>%LOCALAPPDATA%\ColorPilot</code> 配置/预设库以及插件数据；不会影响 Photoshop 其他插件、字体、系统设置或你的照片。</p>
+<hr />
+<h2 id="sec-22">十一、资源占用、隐私与兼容性</h2>
+<ul>
+<li><strong>完全本机离线</strong>：调色引擎只监听 <code>127.0.0.1:47831</code>，使用本机随机令牌校验面板请求；照片、参考图、自定义预设只在本机处理，不会上传到互联网。</li>
+<li><strong>仅 CPU</strong>：不使用显卡 / CUDA。调色为 CPU 数值运算；仅内置一个约 4.6 MB 的轻量 U2NetP 人物蒙版模型，点蒙版 / 分区追色时才在 CPU 运行，不使用时不会加载。</li>
+<li><strong>自动休眠</strong>：引擎空闲约 10 分钟无实际任务即自动退出释放内存；空闲时工作集较低，处理大图时会临时占用更多内存，处理完或休眠后释放。Photoshop 与 UXP 面板自身内存另计。</li>
+<li><strong>不修改原图</strong>：所有效果写入新图层，原背景层保留；原始磁盘照片文件不会被自动保存覆盖。</li>
+<li><strong>当前测试环境</strong>：Windows 11 x64 + Photoshop 2025 26.10；Photoshop 2026 及后续版本使用同一 UXP 接口但未在本机逐一实测；macOS 原生版本暂未提供。</li>
+</ul>
+<hr />
+<h2 id="sec-23">十二、版本信息</h2>
+<ul>
+<li><strong>产品名称：</strong> 色匠 ColorPilot</li>
+<li><strong>当前版本：</strong> v1.0.5</li>
+<li><strong>适用：</strong> Windows x64 · Photoshop 2025+</li>
+<li><strong>作者：</strong> @奥特老六</li>
+<li><strong>Bug 反馈 QQ：</strong> 2326862489</li>
+<li><strong>最终安装包：</strong> <code>ColorPilot-Photoshop-1.0.5-Windows-x64.zip</code></li>
+</ul>
+<p>感谢使用，也欢迎反馈问题与建议！</p></main>
+</div>
+<footer class="page-foot">色匠 ColorPilot v1.0.5 · 作者 @奥特老六 · Bug 反馈 QQ：2326862489</footer>
+</body>
+</html>
